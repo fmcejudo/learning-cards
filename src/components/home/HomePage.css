@@ -1,0 +1,128 @@
+.home-page {
+  min-inline-size: 0;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: 66dvh;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.5rem, 6vw, 6rem);
+  color: var(--color-text-inverse);
+  background: #0a0917;
+}
+
+.home-hero-image,
+.home-hero::before {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.home-hero-image {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.home-hero::before {
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(10 9 23 / 88%), rgb(10 9 23 / 70%));
+  content: "";
+}
+
+.home-hero-content {
+  max-inline-size: 44rem;
+}
+
+.home-eyebrow,
+.home-welcome-label {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-hero h1 {
+  max-inline-size: 12ch;
+  margin: 0;
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.home-introduction {
+  max-inline-size: 32rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  margin-block-start: 2rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--color-text-inverse);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  background: var(--color-text-inverse);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.home-link:focus-visible {
+  outline: 2px solid var(--color-text-inverse);
+  outline-offset: 4px;
+}
+
+.home-welcome {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+.home-welcome-label {
+  color: var(--color-text-secondary);
+}
+
+.home-welcome h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.home-welcome > p:last-child {
+  max-inline-size: 38rem;
+  margin: 1rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.home-footer {
+  margin-inline: clamp(1.5rem, 6vw, 6rem);
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+}
+
+.home-footer a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}

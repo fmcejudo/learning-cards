@@ -1,0 +1,112 @@
+.app-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+
+.sidebar {
+  box-sizing: border-box;
+  padding: 2rem 1rem;
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-inline: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.6rem;
+  color: var(--color-text-inverse);
+  background: var(--color-text);
+  font-size: 1.3rem;
+}
+
+.navigation-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation-link {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navigation-link:hover {
+  background: var(--color-surface);
+}
+
+.navigation-link[aria-current="page"] {
+  border-inline-start-color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.navigation-link:focus-visible,
+.skip-link:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1;
+  padding: 0.75rem;
+  color: var(--color-text-inverse);
+  background: var(--color-text);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.app-content {
+  min-inline-size: 0;
+}
+
+@media (max-width: 48rem) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    padding: 1.25rem 1.5rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .navigation-list {
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    margin-block-start: 1rem;
+  }
+}

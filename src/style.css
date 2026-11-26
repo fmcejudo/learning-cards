@@ -1,0 +1,21 @@
+:root {
+  --font-family: "Inter Variable", system-ui, sans-serif;
+  --color-background: #fff;
+  --color-text: #242424;
+  --color-text-secondary: #555;
+  --color-surface: #f7f7f7;
+  --color-border: #e5e5e5;
+  --color-text-inverse: #fff;
+  --color-shadow: rgb(0 0 0 / 8%);
+
+  font-family: var(--font-family);
+  font-size-adjust: from-font;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+}
+
+body {
+  margin: 0;
+}

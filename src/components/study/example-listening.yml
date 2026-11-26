@@ -1,0 +1,6 @@
+# Example prompts; listening playback is not implemented yet.
+questions:
+  - id: main-idea
+    prompt: What is the main idea of the passage?
+  - id: details
+    prompt: Which details helped you understand the passage?

@@ -1,0 +1,103 @@
+.questions-page {
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.questions-header {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+}
+
+.questions-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.questions-back:hover,
+.question-controls button:not([aria-disabled="true"]):hover {
+  background: var(--color-surface);
+}
+
+.questions-back:focus-visible,
+.question-controls button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.questions-main {
+  max-inline-size: 40rem;
+  margin: clamp(3rem, 8vw, 6rem) auto 0;
+  overflow-wrap: anywhere;
+}
+
+.questions-main h1 {
+  margin: 0;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.questions-message {
+  margin-block-start: 2rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.question-card {
+  margin-block-start: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.question-count {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.question-card h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.question-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.question-controls button {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-text-secondary);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.question-controls button[aria-disabled="true"] {
+  color: var(--color-text-secondary);
+  cursor: default;
+}

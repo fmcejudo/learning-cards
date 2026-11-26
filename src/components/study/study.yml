@@ -1,0 +1,11 @@
+# Replace these examples with your own topics.
+topics:
+  - id: example-vocabulary
+    title: "Example: English vocabulary"
+    description: Explore words and their meanings.
+  - id: example-questions
+    title: "Example: General questions"
+    description: Make space for questions about the things you want to remember.
+  - id: example-listening
+    title: "Example: English listening"
+    description: Practice understanding spoken English.
