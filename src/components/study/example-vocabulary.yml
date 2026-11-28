@@ -1,6 +1,0 @@
-# Example questions; replace them with your own.
-questions:
-  - id: serendipity
-    prompt: What does “serendipity” mean?
-  - id: curious
-    prompt: What does it mean to be curious?

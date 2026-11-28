@@ -1,0 +1,481 @@
+# Uses the 44 UN Europe countries, plus Armenia, Azerbaijan, Cyprus, Georgia,
+# Kazakhstan, Türkiye and Kosovo (whose independence is not universally recognised).
+# https://www.worldometers.info/geography/how-many-countries-in-europe/
+# https://www.geographygames.net/geography-facts/all-european-countries
+# Monaco and Vatican City are city-states without a separate capital city.
+# https://www.britannica.com/place/Monaco
+questions:
+  - id: albania
+    prompt: What is the capital of Albania?
+    interaction:
+      type: single-choice
+      options:
+        - { id: skopje, type: text, text: Skopje, correct: false }
+        - { id: tirana, type: text, text: Tirana, correct: true }
+        - { id: sofia, type: text, text: Sofia, correct: false }
+        - { id: podgorica, type: text, text: Podgorica, correct: false }
+  - id: andorra
+    prompt: What is the capital of Andorra?
+    interaction:
+      type: single-choice
+      options:
+        - { id: madrid, type: text, text: Madrid, correct: false }
+        - { id: lisbon, type: text, text: Lisbon, correct: false }
+        - {
+            id: andorra-la-vella,
+            type: text,
+            text: Andorra la Vella,
+            correct: true,
+          }
+        - { id: monaco, type: text, text: Monaco, correct: false }
+  - id: armenia
+    prompt: What is the capital of Armenia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: yerevan, type: text, text: Yerevan, correct: true }
+        - { id: baku, type: text, text: Baku, correct: false }
+        - { id: tbilisi, type: text, text: Tbilisi, correct: false }
+        - { id: ankara, type: text, text: Ankara, correct: false }
+  - id: austria
+    prompt: What is the capital of Austria?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bern, type: text, text: Bern, correct: false }
+        - { id: bratislava, type: text, text: Bratislava, correct: false }
+        - { id: prague, type: text, text: Prague, correct: false }
+        - { id: vienna, type: text, text: Vienna, correct: true }
+  - id: azerbaijan
+    prompt: What is the capital of Azerbaijan?
+    interaction:
+      type: single-choice
+      options:
+        - { id: tbilisi, type: text, text: Tbilisi, correct: false }
+        - { id: baku, type: text, text: Baku, correct: true }
+        - { id: astana, type: text, text: Astana, correct: false }
+        - { id: yerevan, type: text, text: Yerevan, correct: false }
+  - id: belarus
+    prompt: What is the capital of Belarus?
+    interaction:
+      type: single-choice
+      options:
+        - { id: warsaw, type: text, text: Warsaw, correct: false }
+        - { id: vilnius, type: text, text: Vilnius, correct: false }
+        - { id: minsk, type: text, text: Minsk, correct: true }
+        - { id: kyiv, type: text, text: Kyiv, correct: false }
+  - id: belgium
+    prompt: What is the capital of Belgium?
+    interaction:
+      type: single-choice
+      options:
+        - { id: brussels, type: text, text: Brussels, correct: true }
+        - { id: amsterdam, type: text, text: Amsterdam, correct: false }
+        - { id: luxembourg, type: text, text: Luxembourg, correct: false }
+        - { id: paris, type: text, text: Paris, correct: false }
+  - id: bosnia-and-herzegovina
+    prompt: What is the capital of Bosnia and Herzegovina?
+    interaction:
+      type: single-choice
+      options:
+        - { id: zagreb, type: text, text: Zagreb, correct: false }
+        - { id: belgrade, type: text, text: Belgrade, correct: false }
+        - { id: ljubljana, type: text, text: Ljubljana, correct: false }
+        - { id: sarajevo, type: text, text: Sarajevo, correct: true }
+  - id: bulgaria
+    prompt: What is the capital of Bulgaria?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bucharest, type: text, text: Bucharest, correct: false }
+        - { id: sofia, type: text, text: Sofia, correct: true }
+        - { id: belgrade, type: text, text: Belgrade, correct: false }
+        - { id: skopje, type: text, text: Skopje, correct: false }
+  - id: croatia
+    prompt: What is the capital of Croatia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: zagreb, type: text, text: Zagreb, correct: true }
+        - { id: sarajevo, type: text, text: Sarajevo, correct: false }
+        - { id: ljubljana, type: text, text: Ljubljana, correct: false }
+        - { id: belgrade, type: text, text: Belgrade, correct: false }
+  - id: cyprus
+    prompt: What is the capital of Cyprus?
+    interaction:
+      type: single-choice
+      options:
+        - { id: athens, type: text, text: Athens, correct: false }
+        - { id: valletta, type: text, text: Valletta, correct: false }
+        - { id: nicosia, type: text, text: Nicosia, correct: true }
+        - { id: ankara, type: text, text: Ankara, correct: false }
+  - id: czechia
+    prompt: What is the capital of Czechia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bratislava, type: text, text: Bratislava, correct: false }
+        - { id: vienna, type: text, text: Vienna, correct: false }
+        - { id: warsaw, type: text, text: Warsaw, correct: false }
+        - { id: prague, type: text, text: Prague, correct: true }
+  - id: denmark
+    prompt: What is the capital of Denmark?
+    interaction:
+      type: single-choice
+      options:
+        - { id: oslo, type: text, text: Oslo, correct: false }
+        - { id: copenhagen, type: text, text: Copenhagen, correct: true }
+        - { id: stockholm, type: text, text: Stockholm, correct: false }
+        - { id: helsinki, type: text, text: Helsinki, correct: false }
+  - id: estonia
+    prompt: What is the capital of Estonia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: riga, type: text, text: Riga, correct: false }
+        - { id: vilnius, type: text, text: Vilnius, correct: false }
+        - { id: tallinn, type: text, text: Tallinn, correct: true }
+        - { id: helsinki, type: text, text: Helsinki, correct: false }
+  - id: finland
+    prompt: What is the capital of Finland?
+    interaction:
+      type: single-choice
+      options:
+        - { id: helsinki, type: text, text: Helsinki, correct: true }
+        - { id: stockholm, type: text, text: Stockholm, correct: false }
+        - { id: tallinn, type: text, text: Tallinn, correct: false }
+        - { id: oslo, type: text, text: Oslo, correct: false }
+  - id: france
+    prompt: What is the capital of France?
+    interaction:
+      type: single-choice
+      options:
+        - { id: brussels, type: text, text: Brussels, correct: false }
+        - { id: madrid, type: text, text: Madrid, correct: false }
+        - { id: rome, type: text, text: Rome, correct: false }
+        - { id: paris, type: text, text: Paris, correct: true }
+  - id: georgia
+    prompt: What is the capital of Georgia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: yerevan, type: text, text: Yerevan, correct: false }
+        - { id: tbilisi, type: text, text: Tbilisi, correct: true }
+        - { id: baku, type: text, text: Baku, correct: false }
+        - { id: ankara, type: text, text: Ankara, correct: false }
+  - id: germany
+    prompt: What is the capital of Germany?
+    interaction:
+      type: single-choice
+      options:
+        - { id: vienna, type: text, text: Vienna, correct: false }
+        - { id: munich, type: text, text: Munich, correct: false }
+        - { id: berlin, type: text, text: Berlin, correct: true }
+        - { id: hamburg, type: text, text: Hamburg, correct: false }
+  - id: greece
+    prompt: What is the capital of Greece?
+    interaction:
+      type: single-choice
+      options:
+        - { id: athens, type: text, text: Athens, correct: true }
+        - { id: nicosia, type: text, text: Nicosia, correct: false }
+        - { id: sofia, type: text, text: Sofia, correct: false }
+        - { id: tirana, type: text, text: Tirana, correct: false }
+  - id: hungary
+    prompt: What is the capital of Hungary?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bucharest, type: text, text: Bucharest, correct: false }
+        - { id: vienna, type: text, text: Vienna, correct: false }
+        - { id: belgrade, type: text, text: Belgrade, correct: false }
+        - { id: budapest, type: text, text: Budapest, correct: true }
+  - id: iceland
+    prompt: What is the capital of Iceland?
+    interaction:
+      type: single-choice
+      options:
+        - { id: oslo, type: text, text: Oslo, correct: false }
+        - { id: reykjavik, type: text, text: Reykjavík, correct: true }
+        - { id: dublin, type: text, text: Dublin, correct: false }
+        - { id: helsinki, type: text, text: Helsinki, correct: false }
+  - id: ireland
+    prompt: What is the capital of Ireland?
+    interaction:
+      type: single-choice
+      options:
+        - { id: belfast, type: text, text: Belfast, correct: false }
+        - { id: london, type: text, text: London, correct: false }
+        - { id: dublin, type: text, text: Dublin, correct: true }
+        - { id: edinburgh, type: text, text: Edinburgh, correct: false }
+  - id: italy
+    prompt: What is the capital of Italy?
+    interaction:
+      type: single-choice
+      options:
+        - { id: rome, type: text, text: Rome, correct: true }
+        - { id: milan, type: text, text: Milan, correct: false }
+        - { id: venice, type: text, text: Venice, correct: false }
+        - { id: florence, type: text, text: Florence, correct: false }
+  - id: kazakhstan
+    prompt: What is the capital of Kazakhstan?
+    interaction:
+      type: single-choice
+      options:
+        - { id: almaty, type: text, text: Almaty, correct: false }
+        - { id: baku, type: text, text: Baku, correct: false }
+        - { id: tashkent, type: text, text: Tashkent, correct: false }
+        - { id: astana, type: text, text: Astana, correct: true }
+  - id: kosovo
+    prompt: What is the capital of Kosovo?
+    interaction:
+      type: single-choice
+      options:
+        - { id: tirana, type: text, text: Tirana, correct: false }
+        - { id: pristina, type: text, text: Pristina, correct: true }
+        - { id: skopje, type: text, text: Skopje, correct: false }
+        - { id: podgorica, type: text, text: Podgorica, correct: false }
+  - id: latvia
+    prompt: What is the capital of Latvia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: tallinn, type: text, text: Tallinn, correct: false }
+        - { id: vilnius, type: text, text: Vilnius, correct: false }
+        - { id: riga, type: text, text: Riga, correct: true }
+        - { id: minsk, type: text, text: Minsk, correct: false }
+  - id: liechtenstein
+    prompt: What is the capital of Liechtenstein?
+    interaction:
+      type: single-choice
+      options:
+        - { id: vaduz, type: text, text: Vaduz, correct: true }
+        - { id: bern, type: text, text: Bern, correct: false }
+        - { id: vienna, type: text, text: Vienna, correct: false }
+        - { id: luxembourg, type: text, text: Luxembourg, correct: false }
+  - id: lithuania
+    prompt: What is the capital of Lithuania?
+    interaction:
+      type: single-choice
+      options:
+        - { id: riga, type: text, text: Riga, correct: false }
+        - { id: tallinn, type: text, text: Tallinn, correct: false }
+        - { id: warsaw, type: text, text: Warsaw, correct: false }
+        - { id: vilnius, type: text, text: Vilnius, correct: true }
+  - id: luxembourg
+    prompt: What is the capital of Luxembourg?
+    interaction:
+      type: single-choice
+      options:
+        - { id: brussels, type: text, text: Brussels, correct: false }
+        - {
+            id: luxembourg-city,
+            type: text,
+            text: Luxembourg City,
+            correct: true,
+          }
+        - { id: vaduz, type: text, text: Vaduz, correct: false }
+        - { id: amsterdam, type: text, text: Amsterdam, correct: false }
+  - id: malta
+    prompt: What is the capital of Malta?
+    interaction:
+      type: single-choice
+      options:
+        - { id: nicosia, type: text, text: Nicosia, correct: false }
+        - { id: rome, type: text, text: Rome, correct: false }
+        - { id: valletta, type: text, text: Valletta, correct: true }
+        - { id: athens, type: text, text: Athens, correct: false }
+  - id: moldova
+    prompt: What is the capital of Moldova?
+    interaction:
+      type: single-choice
+      options:
+        - { id: chisinau, type: text, text: Chișinău, correct: true }
+        - { id: bucharest, type: text, text: Bucharest, correct: false }
+        - { id: kyiv, type: text, text: Kyiv, correct: false }
+        - { id: sofia, type: text, text: Sofia, correct: false }
+  - id: monaco
+    prompt: Which name is conventionally given as the capital of the city-state of Monaco?
+    interaction:
+      type: single-choice
+      options:
+        - { id: nice, type: text, text: Nice, correct: false }
+        - { id: marseille, type: text, text: Marseille, correct: false }
+        - { id: cannes, type: text, text: Cannes, correct: false }
+        - { id: monaco, type: text, text: Monaco, correct: true }
+  - id: montenegro
+    prompt: What is the capital of Montenegro?
+    interaction:
+      type: single-choice
+      options:
+        - { id: sarajevo, type: text, text: Sarajevo, correct: false }
+        - { id: podgorica, type: text, text: Podgorica, correct: true }
+        - { id: tirana, type: text, text: Tirana, correct: false }
+        - { id: belgrade, type: text, text: Belgrade, correct: false }
+  - id: netherlands
+    prompt: What is the constitutional capital of the Netherlands?
+    interaction:
+      type: single-choice
+      options:
+        - { id: the-hague, type: text, text: The Hague, correct: false }
+        - { id: rotterdam, type: text, text: Rotterdam, correct: false }
+        - { id: amsterdam, type: text, text: Amsterdam, correct: true }
+        - { id: brussels, type: text, text: Brussels, correct: false }
+  - id: north-macedonia
+    prompt: What is the capital of North Macedonia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: skopje, type: text, text: Skopje, correct: true }
+        - { id: tirana, type: text, text: Tirana, correct: false }
+        - { id: sofia, type: text, text: Sofia, correct: false }
+        - { id: pristina, type: text, text: Pristina, correct: false }
+  - id: norway
+    prompt: What is the capital of Norway?
+    interaction:
+      type: single-choice
+      options:
+        - { id: stockholm, type: text, text: Stockholm, correct: false }
+        - { id: bergen, type: text, text: Bergen, correct: false }
+        - { id: copenhagen, type: text, text: Copenhagen, correct: false }
+        - { id: oslo, type: text, text: Oslo, correct: true }
+  - id: poland
+    prompt: What is the capital of Poland?
+    interaction:
+      type: single-choice
+      options:
+        - { id: krakow, type: text, text: Kraków, correct: false }
+        - { id: warsaw, type: text, text: Warsaw, correct: true }
+        - { id: prague, type: text, text: Prague, correct: false }
+        - { id: vilnius, type: text, text: Vilnius, correct: false }
+  - id: portugal
+    prompt: What is the capital of Portugal?
+    interaction:
+      type: single-choice
+      options:
+        - { id: porto, type: text, text: Porto, correct: false }
+        - { id: madrid, type: text, text: Madrid, correct: false }
+        - { id: lisbon, type: text, text: Lisbon, correct: true }
+        - { id: seville, type: text, text: Seville, correct: false }
+  - id: romania
+    prompt: What is the capital of Romania?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bucharest, type: text, text: Bucharest, correct: true }
+        - { id: budapest, type: text, text: Budapest, correct: false }
+        - { id: sofia, type: text, text: Sofia, correct: false }
+        - { id: chisinau, type: text, text: Chișinău, correct: false }
+  - id: russia
+    prompt: What is the capital of Russia?
+    interaction:
+      type: single-choice
+      options:
+        - {
+            id: st-petersburg,
+            type: text,
+            text: Saint Petersburg,
+            correct: false,
+          }
+        - { id: minsk, type: text, text: Minsk, correct: false }
+        - { id: kyiv, type: text, text: Kyiv, correct: false }
+        - { id: moscow, type: text, text: Moscow, correct: true }
+  - id: san-marino
+    prompt: What is the capital of San Marino?
+    interaction:
+      type: single-choice
+      options:
+        - { id: rome, type: text, text: Rome, correct: false }
+        - { id: san-marino, type: text, text: San Marino, correct: true }
+        - { id: florence, type: text, text: Florence, correct: false }
+        - { id: monaco, type: text, text: Monaco, correct: false }
+  - id: serbia
+    prompt: What is the capital of Serbia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: sarajevo, type: text, text: Sarajevo, correct: false }
+        - { id: zagreb, type: text, text: Zagreb, correct: false }
+        - { id: belgrade, type: text, text: Belgrade, correct: true }
+        - { id: podgorica, type: text, text: Podgorica, correct: false }
+  - id: slovakia
+    prompt: What is the capital of Slovakia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bratislava, type: text, text: Bratislava, correct: true }
+        - { id: ljubljana, type: text, text: Ljubljana, correct: false }
+        - { id: prague, type: text, text: Prague, correct: false }
+        - { id: budapest, type: text, text: Budapest, correct: false }
+  - id: slovenia
+    prompt: What is the capital of Slovenia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bratislava, type: text, text: Bratislava, correct: false }
+        - { id: zagreb, type: text, text: Zagreb, correct: false }
+        - { id: sarajevo, type: text, text: Sarajevo, correct: false }
+        - { id: ljubljana, type: text, text: Ljubljana, correct: true }
+  - id: spain
+    prompt: What is the capital of Spain?
+    interaction:
+      type: single-choice
+      options:
+        - { id: barcelona, type: text, text: Barcelona, correct: false }
+        - { id: madrid, type: text, text: Madrid, correct: true }
+        - { id: lisbon, type: text, text: Lisbon, correct: false }
+        - { id: valencia, type: text, text: Valencia, correct: false }
+  - id: sweden
+    prompt: What is the capital of Sweden?
+    interaction:
+      type: single-choice
+      options:
+        - { id: oslo, type: text, text: Oslo, correct: false }
+        - { id: copenhagen, type: text, text: Copenhagen, correct: false }
+        - { id: stockholm, type: text, text: Stockholm, correct: true }
+        - { id: helsinki, type: text, text: Helsinki, correct: false }
+  - id: switzerland
+    prompt: Which Swiss federal city is conventionally considered its capital?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bern, type: text, text: Bern, correct: true }
+        - { id: zurich, type: text, text: Zürich, correct: false }
+        - { id: geneva, type: text, text: Geneva, correct: false }
+        - { id: lausanne, type: text, text: Lausanne, correct: false }
+  - id: turkey
+    prompt: What is the capital of Türkiye (Turkey)?
+    interaction:
+      type: single-choice
+      options:
+        - { id: istanbul, type: text, text: Istanbul, correct: false }
+        - { id: izmir, type: text, text: İzmir, correct: false }
+        - { id: nicosia, type: text, text: Nicosia, correct: false }
+        - { id: ankara, type: text, text: Ankara, correct: true }
+  - id: ukraine
+    prompt: What is the capital of Ukraine?
+    interaction:
+      type: single-choice
+      options:
+        - { id: minsk, type: text, text: Minsk, correct: false }
+        - { id: kyiv, type: text, text: Kyiv, correct: true }
+        - { id: lviv, type: text, text: Lviv, correct: false }
+        - { id: chisinau, type: text, text: Chișinău, correct: false }
+  - id: united-kingdom
+    prompt: What is the capital of the United Kingdom?
+    interaction:
+      type: single-choice
+      options:
+        - { id: edinburgh, type: text, text: Edinburgh, correct: false }
+        - { id: cardiff, type: text, text: Cardiff, correct: false }
+        - { id: london, type: text, text: London, correct: true }
+        - { id: belfast, type: text, text: Belfast, correct: false }
+  - id: vatican-city
+    prompt: Which name is conventionally given as the capital of the city-state of Vatican City?
+    interaction:
+      type: single-choice
+      options:
+        - { id: vatican-city, type: text, text: Vatican City, correct: true }
+        - { id: rome, type: text, text: Rome, correct: false }
+        - { id: san-marino, type: text, text: San Marino, correct: false }
+        - { id: monaco, type: text, text: Monaco, correct: false }

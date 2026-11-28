@@ -1,6 +1,0 @@
-# Example questions; replace them with your own.
-questions:
-  - id: water-cycle
-    prompt: What are the main stages of the water cycle?
-  - id: photosynthesis
-    prompt: How do plants use sunlight to make food?

@@ -7,6 +7,8 @@ describe("YamlQuestionsRepository", () => {
       "../../words.yml": "questions:\n  - { id: one, prompt: What is a word? }",
       "../../other.yml":
         "questions:\n  - { id: two, prompt: Another question? }",
+      "../../football.yaml":
+        "questions:\n  - { id: three, prompt: Which team? }",
     });
 
     expect(repository.getQuestions("words")).toEqual({
@@ -15,12 +17,24 @@ describe("YamlQuestionsRepository", () => {
     expect(repository.getQuestions("other")).toEqual({
       questions: [{ id: "two", prompt: "Another question?" }],
     });
+    expect(repository.getQuestions("football")).toEqual({
+      questions: [{ id: "three", prompt: "Which team?" }],
+    });
+  });
+
+  it("prefers the yml file when both extensions exist", () => {
+    const repository = createYamlQuestionsRepository({
+      "../../words.yml": "questions: []",
+      "../../words.yaml": "questions: invalid",
+    });
+    expect(repository.getQuestions("words")).toEqual({ questions: [] });
   });
 
   it("returns a useful error when a subject file is missing", () => {
     const result = createYamlQuestionsRepository({}).getQuestions("missing");
     expect(result).toEqual({
-      error: "Couldn’t find missing.yml in src/components/study.",
+      error:
+        "Couldn’t find missing.yml or missing.yaml in src/components/study.",
     });
   });
 
@@ -32,5 +46,14 @@ describe("YamlQuestionsRepository", () => {
     console.log(result);
     expect(result).toHaveProperty("error");
     if ("error" in result) expect(result.error).toContain("words.yml");
+  });
+
+  it("reports validation errors using the yaml filename", () => {
+    const repository = createYamlQuestionsRepository({
+      "../../words.yaml": "questions: invalid",
+    });
+    const result = repository.getQuestions("words");
+    expect(result).toHaveProperty("error");
+    if ("error" in result) expect(result.error).toContain("words.yaml");
   });
 });

@@ -2,7 +2,7 @@ import type { QuestionsRepository } from "../application/QuestionsRepository";
 import { parseQuestions } from "./parseQuestions";
 
 const topicFiles = import.meta.glob<string>(
-  ["../../*.yml", "!../../study.yml"],
+  ["../../*.yml", "../../*.yaml", "!../../study.yml", "!../../study.yaml"],
   {
     query: "?raw",
     import: "default",
@@ -15,12 +15,14 @@ export function createYamlQuestionsRepository(
 ): QuestionsRepository {
   return {
     getQuestions(subjectId) {
-      const fileName = `${subjectId}.yml`;
-      const source = files[`../../${fileName}`];
-      if (source === undefined) {
-        return { error: `Couldn’t find ${fileName} in src/components/study.` };
+      for (const extension of ["yml", "yaml"]) {
+        const fileName = `${subjectId}.${extension}`;
+        const source = files[`../../${fileName}`];
+        if (source !== undefined) return parseQuestions(source, fileName);
       }
-      return parseQuestions(source, fileName);
+      return {
+        error: `Couldn’t find ${subjectId}.yml or ${subjectId}.yaml in src/components/study.`,
+      };
     },
   };
 }

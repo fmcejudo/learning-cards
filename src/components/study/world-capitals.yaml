@@ -1,0 +1,199 @@
+# https://kids.britannica.com/students/article/world-capitals-at-a-glance/624667
+# South Africa has three capitals; Pretoria is the executive capital.
+# https://dirco.gov.za/rome/information-on-sa
+questions:
+  - id: japan
+    prompt: What is the capital of Japan?
+    interaction:
+      type: single-choice
+      options:
+        - { id: osaka, type: text, text: Osaka, correct: false }
+        - { id: tokyo, type: text, text: Tokyo, correct: true }
+        - { id: kyoto, type: text, text: Kyoto, correct: false }
+        - { id: seoul, type: text, text: Seoul, correct: false }
+  - id: china
+    prompt: What is the capital of China?
+    interaction:
+      type: single-choice
+      options:
+        - { id: shanghai, type: text, text: Shanghai, correct: false }
+        - { id: hong-kong, type: text, text: Hong Kong, correct: false }
+        - { id: beijing, type: text, text: Beijing, correct: true }
+        - { id: taipei, type: text, text: Taipei, correct: false }
+  - id: india
+    prompt: What is the capital of India?
+    interaction:
+      type: single-choice
+      options:
+        - { id: new-delhi, type: text, text: New Delhi, correct: true }
+        - { id: mumbai, type: text, text: Mumbai, correct: false }
+        - { id: kolkata, type: text, text: Kolkata, correct: false }
+        - { id: dhaka, type: text, text: Dhaka, correct: false }
+  - id: pakistan
+    prompt: What is the capital of Pakistan?
+    interaction:
+      type: single-choice
+      options:
+        - { id: karachi, type: text, text: Karachi, correct: false }
+        - { id: lahore, type: text, text: Lahore, correct: false }
+        - { id: kabul, type: text, text: Kabul, correct: false }
+        - { id: islamabad, type: text, text: Islamabad, correct: true }
+  - id: philippines
+    prompt: What is the capital of the Philippines?
+    interaction:
+      type: single-choice
+      options:
+        - { id: jakarta, type: text, text: Jakarta, correct: false }
+        - { id: manila, type: text, text: Manila, correct: true }
+        - { id: bangkok, type: text, text: Bangkok, correct: false }
+        - { id: hanoi, type: text, text: Hanoi, correct: false }
+  - id: south-korea
+    prompt: What is the capital of South Korea?
+    interaction:
+      type: single-choice
+      options:
+        - { id: busan, type: text, text: Busan, correct: false }
+        - { id: pyongyang, type: text, text: Pyongyang, correct: false }
+        - { id: seoul, type: text, text: Seoul, correct: true }
+        - { id: tokyo, type: text, text: Tokyo, correct: false }
+  - id: thailand
+    prompt: What is the capital of Thailand?
+    interaction:
+      type: single-choice
+      options:
+        - { id: bangkok, type: text, text: Bangkok, correct: true }
+        - { id: hanoi, type: text, text: Hanoi, correct: false }
+        - { id: phnom-penh, type: text, text: Phnom Penh, correct: false }
+        - { id: manila, type: text, text: Manila, correct: false }
+  - id: vietnam
+    prompt: What is the capital of Vietnam?
+    interaction:
+      type: single-choice
+      options:
+        - {
+            id: ho-chi-minh-city,
+            type: text,
+            text: Ho Chi Minh City,
+            correct: false,
+          }
+        - { id: bangkok, type: text, text: Bangkok, correct: false }
+        - { id: phnom-penh, type: text, text: Phnom Penh, correct: false }
+        - { id: hanoi, type: text, text: Hanoi, correct: true }
+  - id: australia
+    prompt: What is the capital of Australia?
+    interaction:
+      type: single-choice
+      options:
+        - { id: sydney, type: text, text: Sydney, correct: false }
+        - { id: canberra, type: text, text: Canberra, correct: true }
+        - { id: melbourne, type: text, text: Melbourne, correct: false }
+        - { id: wellington, type: text, text: Wellington, correct: false }
+  - id: new-zealand
+    prompt: What is the capital of New Zealand?
+    interaction:
+      type: single-choice
+      options:
+        - { id: auckland, type: text, text: Auckland, correct: false }
+        - { id: canberra, type: text, text: Canberra, correct: false }
+        - { id: wellington, type: text, text: Wellington, correct: true }
+        - { id: christchurch, type: text, text: Christchurch, correct: false }
+  - id: brazil
+    prompt: What is the capital of Brazil?
+    interaction:
+      type: single-choice
+      options:
+        - { id: brasilia, type: text, text: Brasília, correct: true }
+        - {
+            id: rio-de-janeiro,
+            type: text,
+            text: Rio de Janeiro,
+            correct: false,
+          }
+        - { id: sao-paulo, type: text, text: São Paulo, correct: false }
+        - { id: buenos-aires, type: text, text: Buenos Aires, correct: false }
+  - id: argentina
+    prompt: What is the capital of Argentina?
+    interaction:
+      type: single-choice
+      options:
+        - { id: santiago, type: text, text: Santiago, correct: false }
+        - { id: montevideo, type: text, text: Montevideo, correct: false }
+        - { id: brasilia, type: text, text: Brasília, correct: false }
+        - { id: buenos-aires, type: text, text: Buenos Aires, correct: true }
+  - id: canada
+    prompt: What is the capital of Canada?
+    interaction:
+      type: single-choice
+      options:
+        - { id: toronto, type: text, text: Toronto, correct: false }
+        - { id: ottawa, type: text, text: Ottawa, correct: true }
+        - { id: montreal, type: text, text: Montréal, correct: false }
+        - { id: vancouver, type: text, text: Vancouver, correct: false }
+  - id: united-states
+    prompt: What is the capital of the United States?
+    interaction:
+      type: single-choice
+      options:
+        - { id: new-york, type: text, text: New York, correct: false }
+        - { id: los-angeles, type: text, text: Los Angeles, correct: false }
+        - {
+            id: washington-dc,
+            type: text,
+            text: Washington D.C.,
+            correct: true,
+          }
+        - { id: chicago, type: text, text: Chicago, correct: false }
+  - id: mexico
+    prompt: What is the capital of Mexico?
+    interaction:
+      type: single-choice
+      options:
+        - { id: mexico-city, type: text, text: Mexico City, correct: true }
+        - { id: guadalajara, type: text, text: Guadalajara, correct: false }
+        - { id: monterrey, type: text, text: Monterrey, correct: false }
+        - { id: havana, type: text, text: Havana, correct: false }
+  - id: egypt
+    prompt: What is the capital of Egypt?
+    interaction:
+      type: single-choice
+      options:
+        - { id: alexandria, type: text, text: Alexandria, correct: false }
+        - { id: tripoli, type: text, text: Tripoli, correct: false }
+        - { id: tunis, type: text, text: Tunis, correct: false }
+        - { id: cairo, type: text, text: Cairo, correct: true }
+  - id: kenya
+    prompt: What is the capital of Kenya?
+    interaction:
+      type: single-choice
+      options:
+        - { id: kampala, type: text, text: Kampala, correct: false }
+        - { id: nairobi, type: text, text: Nairobi, correct: true }
+        - { id: addis-ababa, type: text, text: Addis Ababa, correct: false }
+        - { id: kigali, type: text, text: Kigali, correct: false }
+  - id: nigeria
+    prompt: What is the capital of Nigeria?
+    interaction:
+      type: single-choice
+      options:
+        - { id: lagos, type: text, text: Lagos, correct: false }
+        - { id: accra, type: text, text: Accra, correct: false }
+        - { id: abuja, type: text, text: Abuja, correct: true }
+        - { id: abidjan, type: text, text: Abidjan, correct: false }
+  - id: morocco
+    prompt: What is the capital of Morocco?
+    interaction:
+      type: single-choice
+      options:
+        - { id: rabat, type: text, text: Rabat, correct: true }
+        - { id: casablanca, type: text, text: Casablanca, correct: false }
+        - { id: marrakesh, type: text, text: Marrakesh, correct: false }
+        - { id: algiers, type: text, text: Algiers, correct: false }
+  - id: south-africa
+    prompt: Which city is South Africa's executive capital?
+    interaction:
+      type: single-choice
+      options:
+        - { id: johannesburg, type: text, text: Johannesburg, correct: false }
+        - { id: cape-town, type: text, text: Cape Town, correct: false }
+        - { id: bloemfontein, type: text, text: Bloemfontein, correct: false }
+        - { id: pretoria, type: text, text: Pretoria, correct: true }

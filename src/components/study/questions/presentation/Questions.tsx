@@ -1,69 +1,18 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import type { SubjectRepository } from "../../subject/application/SubjectRepository";
-import type {
-  QuestionsRepository,
-  QuestionsResult,
-} from "../application/QuestionsRepository";
-import "./Questions.css";
-
+import type { QuestionsRepository } from "../application/QuestionsRepository";
+import { scoreSession } from "../application/scoreSession";
 import type { Question } from "../domain/Question";
+import { QuestionCard } from "./QuestionCard";
+import { SessionResults } from "./SessionResults";
+import { useAnswers } from "./useAnswers";
+import "./Questions.css";
 
 type QuestionsProps = {
   subjects: SubjectRepository;
   questions: QuestionsRepository;
 };
-
-function ErrorComponent({ error }: { error: string }) {
-  return <p className="questions-message">{error}</p>;
-}
-
-function QuestionCard({
-  index,
-  questions,
-  setIndex,
-}: {
-  index: number;
-  questions: Question[];
-  setIndex: Dispatch<SetStateAction<number>>;
-}) {
-  return (
-    <>
-      <article className="question-card" aria-live="polite" aria-atomic="true">
-        <p className="question-count">
-          Question {index + 1} of {questions.length}
-        </p>
-        <h2>{questions[index]?.prompt}</h2>
-      </article>
-      {questions.length > 1 && (
-        <div className="question-controls">
-          <button
-            type="button"
-            aria-disabled={index === 0}
-            onClick={() => setIndex((current) => Math.max(0, current - 1))}
-          >
-            Previous
-          </button>
-          <button
-            type="button"
-            aria-disabled={index === questions.length - 1}
-            onClick={() =>
-              setIndex((current) => Math.min(questions.length - 1, current + 1))
-            }
-          >
-            Next one
-          </button>
-        </div>
-      )}
-    </>
-  );
-}
 
 export function Questions({ subjects, questions }: QuestionsProps) {
   const { topicId = "" } = useParams();
@@ -93,13 +42,36 @@ function QuestionsView({
   questions,
 }: QuestionsProps & { topicId: string }) {
   const [index, setIndex] = useState(0);
+  const { answers, selectAnswer } = useAnswers();
+  const [finished, setFinished] = useState(false);
+  const [message, setMessage] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const studyContent = subjects.getSubjects();
   const topic = findTopic(studyContent, topicId);
   const title = topic?.title ?? "Topic not found";
-  const result: QuestionsResult | undefined = topic
-    ? questions.getQuestions(topicId)
-    : undefined;
+  const result = topic ? questions.getQuestions(topicId) : undefined;
+
+  function selectOption(
+    question: Question,
+    optionId: string,
+    checked: boolean,
+  ) {
+    selectAnswer(question, optionId, checked);
+    setMessage("");
+  }
+
+  function finishSession(items: Question[]) {
+    const { unanswered } = scoreSession(items, answers);
+    if (unanswered.length > 0) {
+      setIndex(items.findIndex((question) => question.id === unanswered[0].id));
+      setMessage(
+        `Answer every selectable question before finishing. ${unanswered.length} remaining.`,
+      );
+      return;
+    }
+    setMessage("");
+    setFinished(true);
+  }
 
   useEffect(() => {
     document.title = `${title} | Learning Cards`;
@@ -121,14 +93,41 @@ function QuestionsView({
         <h1 ref={headingRef} tabIndex={-1}>
           {title}
         </h1>
-        {result && "error" in result && <ErrorComponent error={result.error} />}
-        {result && "questions" in result && result.questions.length > 0 && (
-          <QuestionCard
-            index={index}
-            questions={result.questions}
-            setIndex={setIndex}
-          />
+        {result && "error" in result && (
+          <p className="questions-message">{result.error}</p>
         )}
+        {result &&
+          "questions" in result &&
+          result.questions.length > 0 &&
+          (finished ? (
+            <SessionResults questions={result.questions} selections={answers} />
+          ) : (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                finishSession(result.questions);
+              }}
+            >
+              <QuestionCard
+                index={index}
+                questions={result.questions}
+                setIndex={setIndex}
+                selections={answers}
+                onSelect={selectOption}
+              />
+              {message && (
+                <p className="session-message" role="alert">
+                  {message}
+                </p>
+              )}
+              {index === result.questions.length - 1 &&
+                result.questions.some((question) => question.interaction) && (
+                  <button className="finish-session" type="submit">
+                    Finish session
+                  </button>
+                )}
+            </form>
+          ))}
       </main>
     </div>
   );

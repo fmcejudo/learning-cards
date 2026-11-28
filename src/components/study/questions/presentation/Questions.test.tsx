@@ -56,12 +56,14 @@ describe("Questions", () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(html).toContain("This topic isn’t in the study list.");
+    expect(html).toContain("Topic not found");
     expect(getQuestions).not.toHaveBeenCalled();
   });
 
   it("requests questions using the selected subject id", () => {
-    const getQuestions = vi.fn(() => ({ questions: [] }));
+    const getQuestions = vi.fn(() => ({
+      questions: [{ id: "one", prompt: "What does this word mean?" }],
+    }));
     const html = renderToStaticMarkup(
       <MemoryRouter initialEntries={["/study/words"]}>
         <Routes>
@@ -88,6 +90,40 @@ describe("Questions", () => {
       </MemoryRouter>,
     );
     expect(getQuestions).toHaveBeenCalledWith("words");
-    expect(html).toContain("No questions yet");
+    expect(html).toContain("Question 1 of 1");
+    expect(html).toContain("What does this word mean?");
+    expect(html).not.toContain('class="question-controls"');
+  });
+
+  it("renders the topic without a question card when there are no questions", () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter initialEntries={["/study/words"]}>
+        <Routes>
+          <Route
+            path="study/:topicId"
+            element={
+              <Questions
+                subjects={{
+                  getSubjects: () => ({
+                    subjects: [
+                      {
+                        id: "words",
+                        title: "Words",
+                        description: "Vocabulary",
+                      },
+                    ],
+                  }),
+                }}
+                questions={{ getQuestions: () => ({ questions: [] }) }}
+              />
+            }
+          />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(html).toContain("Words</h1>");
+    expect(html).not.toContain('class="question-card"');
+    expect(html).not.toContain('class="question-controls"');
   });
 });

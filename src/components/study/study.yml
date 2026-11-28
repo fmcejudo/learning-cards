@@ -1,11 +1,19 @@
-# Replace these examples with your own topics.
 topics:
-  - id: example-vocabulary
-    title: "Example: English vocabulary"
-    description: Explore words and their meanings.
-  - id: example-questions
-    title: "Example: General questions"
-    description: Make space for questions about the things you want to remember.
-  - id: example-listening
-    title: "Example: English listening"
-    description: Practice understanding spoken English.
+  - id: english-3-unit-3
+    title: English - Unit 3
+    description: Review from unit 3
+  - id: football-player-teams
+    title: Football - Player Teams
+    description: Match footballers to their 2026/27 Champions League teams.
+  - id: la-liga-player-teams
+    title: La Liga - Player Teams
+    description: Match footballers to their 2026/27 La Liga clubs.
+  - id: la-liga-player-teams-2
+    title: La Liga - Player Teams 2
+    description: Match more footballers to their 2026/27 La Liga clubs.
+  - id: european-capitals
+    title: European Capitals
+    description: Learn the capital cities of European countries.
+  - id: world-capitals
+    title: World Capitals
+    description: Practice the capital cities of countries around the world.
