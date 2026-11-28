@@ -24,6 +24,7 @@ export function SessionResults({
       <p>
         Score: {score.correct} of {score.total} correct
       </p>
+      <p>{Math.round((score.correct / score.total) * 10)} / 10</p>
       <h3>Review your answers</h3>
       {questions
         .filter((question) => question.interaction)
