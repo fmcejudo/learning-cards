@@ -1,0 +1,27 @@
+src/components/study/questions/application/scoreSession.test.ts
+  s_a460ae0ede18ad::t_c668facef360f2 1-46
+src/components/study/questions/application/scoreSession.ts
+  s_a460ae0ede18ad::t_a07752fbad3a66 1-27
+src/components/study/questions/infrastructure/parseQuestions.test.ts
+  s_a460ae0ede18ad::t_26b3ff56fc59e8 20-93
+src/components/study/questions/infrastructure/parseQuestions.ts
+  s_a460ae0ede18ad::t_4ac57a4f687675 3-7,9-78,85,87-89,91,97-125
+src/components/study/questions/presentation/Questions.test.tsx
+  s_a460ae0ede18ad::t_565155b72b6cb7 59,64-66,93-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "80b851f1d35e03881ae5a577648bca3393908fc7",
+  "prompts": {},
+  "sessions": {
+    "s_a460ae0ede18ad": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_de9bb269dffebVYOMxN3Aau62u",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "framcejudo <franciscocg@ext.inditex.com>"
+    }
+  }
+}
