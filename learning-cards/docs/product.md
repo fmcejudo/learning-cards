@@ -7,7 +7,7 @@ Help one person learn and retain knowledge in a calm, distraction-free environme
 ## MVP
 
 - Study vocabulary, general questions, and English listening exercises.
-- Author learning content in local files; no in-app editor is required initially.
+- Maintain the topic index in a local file and provide questions through the quiz backend; no in-app editor is required initially.
 - For selectable questions, choose one or more options and answer every selectable question before finishing. Show the score at the end, then allow review and reveal of correct answers.
 - Questions without choices can be recalled mentally and do not count toward the session score.
 - Schedule reviews using spaced repetition. Preserve progress between sessions.

@@ -18,5 +18,9 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
     languageOptions: { globals: globals.browser },
   },
+  {
+    files: ["server/**/*.ts", "vite.config.ts"],
+    languageOptions: { globals: globals.node },
+  },
   prettier,
 ]);

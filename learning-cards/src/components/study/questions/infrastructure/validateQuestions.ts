@@ -1,4 +1,3 @@
-import { parseDocument } from "yaml";
 import type { QuestionsResult } from "../application/QuestionsRepository";
 import type {
   AnswerOption,
@@ -78,22 +77,10 @@ function parseInteraction(value: unknown): ChoiceInteraction | string {
   return { type: value.type, options };
 }
 
-export function parseQuestions(
-  source: string,
+export function validateQuestions(
+  content: unknown,
   fileName: string,
 ): QuestionsResult {
-  let content: unknown;
-  try {
-    const document = parseDocument(source);
-    if (document.errors.length > 0) {
-      return { error: `${fileName}: ${document.errors[0].message}` };
-    }
-    content = document.toJS({ maxAliasCount: 0 });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Invalid YAML.";
-    return { error: `${fileName}: ${message}` };
-  }
-
   if (!isRecord(content) || !Array.isArray(content.questions)) {
     return {
       error: `${fileName}: Add a questions list (use questions: [] if empty).`,

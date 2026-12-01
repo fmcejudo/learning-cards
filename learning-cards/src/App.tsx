@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router";
 import { AppLayout } from "./components/AppLayout";
 import { HomePage } from "./components/home/HomePage";
 import { PlaceholderPage } from "./components/PlaceholderPage";
-import { yamlQuestionsRepository } from "./components/study/questions/infrastructure/YamlQuestionsRepository";
+import { httpQuestionsRepository } from "./components/study/questions/infrastructure/HttpQuestionsRepository";
 import { Questions } from "./components/study/questions/presentation/Questions";
 import { yamlSubjectRepository } from "./components/study/subject/infrastructure/YamlSubjectRepository";
 import { StudyPage } from "./components/study/subject/presentation/StudyPage";
@@ -16,7 +16,7 @@ export function App() {
         element={
           <Questions
             subjects={yamlSubjectRepository}
-            questions={yamlQuestionsRepository}
+            questions={httpQuestionsRepository}
           />
         }
       />

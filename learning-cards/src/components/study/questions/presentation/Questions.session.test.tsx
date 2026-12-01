@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Link, MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { waitForQuestions } from "../../../../test/waitForQuestions";
 import type { Question } from "../domain/Question";
 import { Questions } from "./Questions";
 
@@ -44,45 +46,51 @@ const questions: Question[] = [
 describe("choice sessions", () => {
   let container: HTMLDivElement;
   let root: Root;
+  let queryClient: QueryClient;
 
   beforeEach(() => {
     container = document.createElement("div");
     document.body.append(container);
     root = createRoot(container);
+    queryClient = new QueryClient();
   });
 
   afterEach(async () => {
     await act(async () => root.unmount());
+    queryClient.clear();
     container.remove();
   });
 
   async function renderSession() {
     await act(async () =>
       root.render(
-        <MemoryRouter initialEntries={["/study/one"]}>
-          <Link to="/study/other">Other topic</Link>
-          <Link to="/study/one">First topic</Link>
-          <Routes>
-            <Route
-              path="study/:topicId"
-              element={
-                <Questions
-                  subjects={{
-                    getSubjects: () => ({
-                      subjects: [
-                        { id: "one", title: "First", description: "" },
-                        { id: "other", title: "Other", description: "" },
-                      ],
-                    }),
-                  }}
-                  questions={{ getQuestions: () => ({ questions }) }}
-                />
-              }
-            />
-          </Routes>
-        </MemoryRouter>,
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter initialEntries={["/study/one"]}>
+            <Link to="/study/other">Other topic</Link>
+            <Link to="/study/one">First topic</Link>
+            <Routes>
+              <Route
+                path="study/:topicId"
+                element={
+                  <Questions
+                    subjects={{
+                      getSubjects: () => ({
+                        subjects: [
+                          { id: "one", title: "First", description: "" },
+                          { id: "other", title: "Other", description: "" },
+                        ],
+                      }),
+                    }}
+                    questions={{ getQuestions: async () => ({ questions }) }}
+                  />
+                }
+              />
+            </Routes>
+          </MemoryRouter>
+        </QueryClientProvider>,
       ),
     );
+    await waitForQuestions(queryClient, "one");
   }
 
   async function clickButton(text: string) {
@@ -180,6 +188,7 @@ describe("choice sessions", () => {
     const links =
       container.querySelectorAll<HTMLAnchorElement>('a[href^="/study/"]');
     await act(async () => links[0].click());
+    await waitForQuestions(queryClient, "other");
     expect(container.querySelector("main h1")?.textContent).toBe("Other");
     expect(
       container.querySelector<HTMLInputElement>('input[type="radio"]')?.checked,

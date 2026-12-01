@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import type { SubjectRepository } from "../../subject/application/SubjectRepository";
@@ -48,8 +49,24 @@ function QuestionsView({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const studyContent = subjects.getSubjects();
   const topic = findTopic(studyContent, topicId);
+  const hasTopic = Boolean(topic);
   const title = topic?.title ?? "Topic not found";
-  const result = topic ? questions.getQuestions(topicId) : undefined;
+
+  const {
+    data: result,
+    error,
+    isPending,
+  } = useQuery({
+    queryKey: ["questions", topicId],
+    queryFn: async () => {
+      const loaded = await questions.getQuestions(topicId);
+      if ("error" in loaded) throw new Error(loaded.error);
+      return loaded;
+    },
+    enabled: hasTopic,
+    staleTime: Infinity,
+    retry: false,
+  });
 
   function selectOption(
     question: Question,
@@ -93,11 +110,17 @@ function QuestionsView({
         <h1 ref={headingRef} tabIndex={-1}>
           {title}
         </h1>
-        {result && "error" in result && (
-          <p className="questions-message">{result.error}</p>
+        {topic && isPending && (
+          <p className="questions-message" role="status">
+            Loading questions…
+          </p>
+        )}
+        {topic && error && (
+          <p className="questions-message" role="alert">
+            {error.message}
+          </p>
         )}
         {result &&
-          "questions" in result &&
           result.questions.length > 0 &&
           (finished ? (
             <SessionResults questions={result.questions} selections={answers} />

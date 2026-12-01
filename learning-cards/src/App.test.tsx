@@ -1,27 +1,74 @@
 // @vitest-environment jsdom
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { App } from "./App";
-import { yamlQuestionsRepository } from "./components/study/questions/infrastructure/YamlQuestionsRepository";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { App as AppRoutes } from "./App";
 import { yamlSubjectRepository } from "./components/study/subject/infrastructure/YamlSubjectRepository";
+import { waitForQuestions } from "./test/waitForQuestions";
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 describe("app navigation", () => {
   let container: HTMLDivElement;
   let root: Root;
+  let queryClient: QueryClient;
+
+  function App() {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <AppRoutes />
+      </QueryClientProvider>
+    );
+  }
 
   beforeEach(() => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const id = decodeURIComponent(url.split("/").at(-1) ?? "");
+        const prompts: Record<string, string> = {
+          "english-3-unit-3": "Which of these animals are wild animals?",
+          "football-player-teams": "Which team does Martín Zubimendi play for?",
+          "la-liga-player-teams": "Which team does Arda Güler play for?",
+          "la-liga-player-teams-2":
+            "Which team does Eduardo Camavinga play for?",
+          "european-capitals": "What is the capital of Albania?",
+          "world-capitals": "What is the capital of Japan?",
+        };
+        if (!Object.hasOwn(prompts, id)) return { ok: false, status: 404 };
+        return {
+          ok: true,
+          json: async () => ({
+            questions: [
+              {
+                id: "question-1",
+                prompt: prompts[id],
+                type: "single-choice",
+                options: ["a", "b", "c", "d"].map((option, index) => ({
+                  id: option,
+                  type: "text",
+                  text: option,
+                  correct: index === 0,
+                })),
+              },
+            ],
+          }),
+        };
+      }),
+    );
     container = document.createElement("div");
     document.body.append(container);
     root = createRoot(container);
+    queryClient = new QueryClient();
   });
 
   afterEach(async () => {
     await act(async () => root.unmount());
+    queryClient.clear();
     container.remove();
+    vi.unstubAllGlobals();
   });
 
   it.each([
@@ -174,6 +221,8 @@ describe("app navigation", () => {
     );
     expect(topic).not.toBeNull();
     await act(async () => topic?.click());
+    await waitForQuestions(queryClient, "english-3-unit-3");
+    expect(fetch).toHaveBeenCalledWith("/api/quiz/english-3-unit-3");
 
     expect(container.querySelector(".sidebar")).toBeNull();
     expect(container.querySelector("main h1")?.textContent).toBe(
@@ -194,136 +243,6 @@ describe("app navigation", () => {
     expect(document.activeElement).toBe(container.querySelector("main"));
   });
 
-  it("loads the matching questions file for the new topic", () => {
-    const result = yamlQuestionsRepository.getQuestions("english-3-unit-3");
-    if (!("questions" in result)) throw new Error(result.error);
-    expect(result.questions).toHaveLength(7);
-    expect(
-      result.questions.slice(0, 2).map((question) => question.prompt),
-    ).toEqual([
-      "Which of these animals are wild animals?",
-      "Which adjectives can describe wild animals?",
-    ]);
-    expect(
-      result.questions.slice(0, 2).map((question) => ({
-        type: question.interaction?.type,
-        options: question.interaction?.options.map((option) => ({
-          id: option.id,
-          correct: option.correct,
-        })),
-      })),
-    ).toEqual([
-      {
-        type: "multiple-choice",
-        options: [
-          { id: "lion", correct: true },
-          { id: "dog", correct: false },
-          { id: "shark", correct: true },
-          { id: "cat", correct: false },
-        ],
-      },
-      {
-        type: "multiple-choice",
-        options: [
-          { id: "frightening", correct: true },
-          { id: "wooden", correct: false },
-          { id: "intelligent", correct: true },
-          { id: "electronic", correct: false },
-          { id: "ugly", correct: true },
-          { id: "plastic", correct: false },
-        ],
-      },
-    ]);
-    expect(
-      result.questions.slice(2).map((question) => ({
-        type: question.interaction?.type,
-        total: question.interaction?.options.length,
-        correct: question.interaction?.options
-          .filter((option) => option.correct)
-          .map((option) => option.id),
-      })),
-    ).toEqual([
-      {
-        type: "multiple-choice",
-        total: 5,
-        correct: [
-          "lion-bigger-mouse",
-          "giraffe-taller-lion",
-          "cheetah-faster-elephant",
-        ],
-      },
-      {
-        type: "multiple-choice",
-        total: 5,
-        correct: [
-          "mouse-smaller-elephant",
-          "elephant-heavier-mouse",
-          "turtle-slower-cheetah",
-        ],
-      },
-      {
-        type: "multiple-choice",
-        total: 5,
-        correct: [
-          "lion-more-dangerous-rabbit",
-          "peacock-more-colourful-sparrow",
-          "lion-more-frightening-mouse",
-        ],
-      },
-      {
-        type: "multiple-choice",
-        total: 5,
-        correct: [
-          "peacock-prettier-vulture",
-          "vulture-uglier-peacock",
-          "dolphin-more-intelligent-insect",
-        ],
-      },
-      {
-        type: "multiple-choice",
-        total: 5,
-        correct: [
-          "tiger-more-dangerous-rabbit",
-          "parrot-more-colourful-crow",
-          "butterfly-prettier-moth",
-        ],
-      },
-    ]);
-  });
-
-  it("loads ten single-choice Champions League questions", () => {
-    const result = yamlQuestionsRepository.getQuestions(
-      "football-player-teams",
-    );
-    if (!("questions" in result)) throw new Error(result.error);
-
-    expect(result.questions).toHaveLength(10);
-    for (const question of result.questions) {
-      expect(question.interaction?.type).toBe("single-choice");
-      expect(question.interaction?.options).toHaveLength(4);
-      expect(
-        question.interaction?.options.filter((option) => option.correct),
-      ).toHaveLength(1);
-    }
-    expect(
-      result.questions.map((question) => [
-        question.id,
-        question.interaction?.options.find((option) => option.correct)?.id,
-      ]),
-    ).toEqual([
-      ["martin-zubimendi", "arsenal"],
-      ["serhou-guirassy", "borussia-dortmund"],
-      ["nico-paz", "como"],
-      ["joao-neves", "paris-saint-germain"],
-      ["rayan-cherki", "manchester-city"],
-      ["arda-guler", "real-madrid"],
-      ["jeremie-frimpong", "liverpool"],
-      ["scott-mctominay", "napoli"],
-      ["nicolo-barella", "inter"],
-      ["jules-kounde", "barcelona"],
-    ]);
-  });
-
   it("opens the football topic from the study page", async () => {
     await act(async () => {
       root.render(
@@ -338,6 +257,7 @@ describe("app navigation", () => {
     );
     expect(topic).not.toBeNull();
     await act(async () => topic?.click());
+    await waitForQuestions(queryClient, "football-player-teams");
 
     expect(container.querySelector("main h1")?.textContent).toBe(
       "Football - Player Teams",
@@ -347,75 +267,6 @@ describe("app navigation", () => {
       "Martín Zubimendi",
     );
     expect(container.querySelectorAll('input[type="radio"]')).toHaveLength(4);
-  });
-
-  it("loads 30 La Liga player questions with one correct club each", () => {
-    const result = yamlQuestionsRepository.getQuestions("la-liga-player-teams");
-    if (!("questions" in result)) throw new Error(result.error);
-
-    const clubs = new Set([
-      "madrid",
-      "barcelona",
-      "atletico",
-      "athletic",
-      "sociedad",
-      "villarreal",
-      "betis",
-      "sevilla",
-      "valencia",
-      "celta",
-    ]);
-    expect(result.questions).toHaveLength(30);
-    for (const question of result.questions) {
-      expect(question.prompt).toContain("November 2026");
-      expect(question.interaction?.type).toBe("single-choice");
-      expect(question.interaction?.options).toHaveLength(4);
-      expect(
-        question.interaction?.options.filter((option) => option.correct),
-      ).toHaveLength(1);
-      expect(
-        question.interaction?.options.every((option) => clubs.has(option.id)),
-      ).toBe(true);
-    }
-    expect(
-      Object.fromEntries(
-        result.questions.map((question) => [
-          question.id,
-          question.interaction?.options.find((option) => option.correct)?.id,
-        ]),
-      ),
-    ).toEqual({
-      "arda-guler": "madrid",
-      "alex-baena": "atletico",
-      pedri: "barcelona",
-      "oihan-sancet": "athletic",
-      "takefusa-kubo": "sociedad",
-      "pape-gueye": "villarreal",
-      isco: "betis",
-      "isaac-romero": "sevilla",
-      "hugo-duro": "valencia",
-      "iago-aspas": "celta",
-      "federico-valverde": "madrid",
-      "pau-cubarsi": "barcelona",
-      "julian-alvarez": "atletico",
-      "inaki-williams": "athletic",
-      "mikel-oyarzabal": "sociedad",
-      "gerard-moreno": "villarreal",
-      antony: "betis",
-      "lucien-agoume": "sevilla",
-      pepelu: "valencia",
-      "borja-iglesias": "celta",
-      "dean-huijsen": "madrid",
-      raphinha: "barcelona",
-      "pablo-barrios": "atletico",
-      "unai-simon": "athletic",
-      "luka-sucic": "sociedad",
-      "alberto-moleiro": "villarreal",
-      "giovani-lo-celso": "betis",
-      "kike-salas": "sevilla",
-      "jose-gaya": "valencia",
-      "ilaix-moriba": "celta",
-    });
   });
 
   it("opens the La Liga topic from the study page", async () => {
@@ -432,6 +283,7 @@ describe("app navigation", () => {
     );
     expect(topic).not.toBeNull();
     await act(async () => topic?.click());
+    await waitForQuestions(queryClient, "la-liga-player-teams");
 
     expect(container.querySelector("main h1")?.textContent).toBe(
       "La Liga - Player Teams",
@@ -457,6 +309,7 @@ describe("app navigation", () => {
     );
     expect(topic).not.toBeNull();
     await act(async () => topic?.click());
+    await waitForQuestions(queryClient, "la-liga-player-teams-2");
 
     expect(container.querySelector("main h1")?.textContent).toBe(
       "La Liga - Player Teams 2",
@@ -485,6 +338,7 @@ describe("app navigation", () => {
     );
     expect(topic).not.toBeNull();
     await act(async () => topic?.click());
+    await waitForQuestions(queryClient, id);
 
     expect(container.querySelector("main h1")?.textContent).toBe(title);
     expect(container.querySelector(".questions-message")).toBeNull();
